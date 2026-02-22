@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libris - Book Library</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="w-64 bg-white shadow-xl p-6 flex flex-col justify-between">
+
+    <div>
+      <h2 class="text-2xl font-bold text-blue-600 mb-10">📚 Libris</h2>
+
+      <ul class="space-y-4 text-gray-600">
+        <li id="navDashboard" class="cursor-pointer hover:text-blue-600 font-semibold">Dashboard</li>
+        <li id="navBooks" class="cursor-pointer hover:text-blue-600">All Books</li>
+        <li id="navCategories" class="cursor-pointer hover:text-blue-600">Categories</li>
+        <li id="navHistory" class="cursor-pointer hover:text-blue-600">Borrowing History</li>
+      </ul>
+    </div>
+
+    <button id="addBookBtn"
+      class="bg-blue-600 text-white py-3 rounded-xl hover:bg-blue-700 transition">
+      + Add New Book
+    </button>
+
+  </aside>
+
+
+  <!-- ================= MAIN ================= -->
+  <main class="flex-1 p-8 overflow-y-auto">
+
+    <!-- ================= DASHBOARD ================= -->
+   <section id="dashboardSection">
+
+  <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-6 mb-10">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h4 class="text-gray-500">Total Collection</h4>
+      <p id="totalBooks" class="text-3xl font-bold">0</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h4 class="text-gray-500">Currently Borrowed</h4>
+      <p id="borrowedBooks" class="text-3xl font-bold">0</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h4 class="text-gray-500">Borrow History</h4>
+      <p id="historyCount" class="text-3xl font-bold">0</p>
+    </div>
+
+  </div>
+
+  <!-- Recent Books -->
+  <h2 class="text-xl font-bold mb-4">Recent Books</h2>
+
+  <div id="dashboardBooks"
+    class="grid grid-cols-5 gap-6">
+  </div>
+
+</section>
+
+
+    <!-- ================= ALL BOOKS ================= -->
+    <section id="booksSection" class="hidden">
+
+      <h1 class="text-2xl font-bold mb-6">All Books</h1>
+      <input id="searchInput"
+  type="text"
+  placeholder="Search by Title..."
+  class="mb-6 p-3 border rounded-lg w-80">
+
+      <div id="booksGrid" class="grid grid-cols-4 gap-6"></div>
+
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+    <section id="categoriesSection" class="hidden">
+
+      <h1 class="text-2xl font-bold mb-6">Categories</h1>
+
+      <div id="categoriesContent"
+        class="bg-white p-6 rounded-xl shadow space-y-3">
+      </div>
+
+    </section>
+
+
+    <!-- ================= HISTORY ================= -->
+    <section id="historySection" class="hidden">
+
+      <h1 class="text-2xl font-bold mb-6">Borrowing History</h1>
+
+      <ul id="historyList"
+        class="bg-white p-6 rounded-xl shadow space-y-3">
+      </ul>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ================= ADD BOOK MODAL ================= -->
+<div id="bookModal"
+  class="fixed inset-0 bg-black/40 hidden items-center justify-center">
+
+  <div class="bg-white p-8 rounded-2xl w-96 shadow-2xl">
+
+    <h2 class="text-xl font-bold mb-6">Add New Book</h2>
+
+    <input id="bookTitle"
+      type="text"
+      placeholder="Book Title"
+      class="w-full p-3 border rounded-lg mb-4">
+
+    <input id="bookAuthor"
+      type="text"
+      placeholder="Author Name"
+      class="w-full p-3 border rounded-lg mb-4">
+
+    <input id="bookGenre"
+      type="text"
+      placeholder="Genre"
+      class="w-full p-3 border rounded-lg mb-6">
+      <input id="bookImage"
+  type="text"
+  placeholder="Cover Image URL"
+  class="w-full p-3 border rounded-lg mb-4">
+
+    <div class="flex justify-end gap-3">
+
+      <button id="closeModal"
+        class="px-4 py-2 bg-gray-300 rounded-lg">
+        Cancel
+      </button>
+
+      <button id="saveBook"
+        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Save Book
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
